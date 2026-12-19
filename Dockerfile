@@ -1,4 +1,4 @@
-FROM node:22.23.5@sha256:452a97b71465cc1dfb61eddf8e5f3b6f156bab7de21f37d25d8a61eaccc24844 as build-console
+FROM node:22.24.0@sha256:78986d44d38eda7b1824a770632130453fdaab178657be1f7e61b6de5d70f8ad as build-console
 
 WORKDIR /home/node/app/console
 COPY ./console/package.json ./console/package-lock.json /home/node/app/console/
@@ -6,7 +6,7 @@ RUN npm ci --no-audit
 COPY ./console /home/node/app/console
 RUN npm run build
 
-FROM node:22.23.5@sha256:452a97b71465cc1dfb61eddf8e5f3b6f156bab7de21f37d25d8a61eaccc24844 as build-server
+FROM node:22.24.0@sha256:78986d44d38eda7b1824a770632130453fdaab178657be1f7e61b6de5d70f8ad as build-server
 
 WORKDIR /home/node/app
 COPY ./server/package.json ./server/package-lock.json /home/node/app/
@@ -14,7 +14,7 @@ RUN npm ci --no-audit
 COPY ./server /home/node/app
 RUN npm run compile
 
-FROM node:22.23.5-bookworm@sha256:452a97b71465cc1dfb61eddf8e5f3b6f156bab7de21f37d25d8a61eaccc24844
+FROM node:22.24.0-bookworm@sha256:78986d44d38eda7b1824a770632130453fdaab178657be1f7e61b6de5d70f8ad
 
 RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y -o "APT::Acquire::Retries=3" \
     git \
